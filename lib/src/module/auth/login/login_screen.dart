@@ -1,3 +1,4 @@
+import 'package:dw_barbershop/src/core/ui/barbershop_theme.dart';
 import 'package:dw_barbershop/src/core/ui/constants.dart';
 import 'package:dw_barbershop/src/module/auth/login/login_state.dart';
 import 'package:dw_barbershop/src/module/auth/login/login_vm.dart';
@@ -52,133 +53,141 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       },
     );
 
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: Form(
-        key: formKey,
-        child: DecoratedBox(
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              opacity: 0.5,
-              fit: BoxFit.cover,
-              image: AssetImage(
-                ImageConstants.backgroundChair,
+    // O login mantém o visual original (o resto do app usa o tema novo).
+    return Theme(
+      data: BarbershopTheme.legacyThemeData,
+      child: Scaffold(
+        backgroundColor: Colors.black,
+        body: Form(
+          key: formKey,
+          child: DecoratedBox(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                opacity: 0.5,
+                fit: BoxFit.cover,
+                image: AssetImage(
+                  ImageConstants.backgroundChair,
+                ),
               ),
             ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(30.0),
-            child: CustomScrollView(
-              slivers: [
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                            ImageConstants.imageLogo,
-                          ),
-                          SizedBox(
-                            height: MediaQuery.of(context).size.height * 0.035,
-                          ),
-                          TextFormField(
-                            controller: emailController,
-                            onTapOutside: (_) => unFocus(context),
-                            validator: Validatorless.multiple([
-                              Validatorless.required('E-mail obrigatório'),
-                              Validatorless.email('E-mail inválido'),
-                            ]),
-                            decoration: const InputDecoration(
-                              label: Text(
-                                'E-mail',
-                              ),
-                              hintText: 'E-mail',
-                              floatingLabelBehavior:
-                                  FloatingLabelBehavior.never,
-                              labelStyle: TextStyle(color: Colors.black),
-                              hintStyle: TextStyle(color: Colors.black),
+            child: Padding(
+              padding: const EdgeInsets.all(30.0),
+              child: CustomScrollView(
+                slivers: [
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Image.asset(
+                              ImageConstants.imageLogo,
                             ),
-                          ),
-                          SizedBox(
-                            height: MediaQuery.of(context).size.height * 0.035,
-                          ),
-                          TextFormField(
-                            obscureText: true,
-                            controller: passwordController,
-                            validator: Validatorless.multiple([
-                              Validatorless.required('Senha obrigatória'),
-                              Validatorless.min(6,
-                                  'Senha deve conter pelo menos 6 caracteres'),
-                            ]),
-                            onTapOutside: (_) => unFocus(context),
-                            decoration: const InputDecoration(
-                              label: Text(
-                                'Senha',
-                              ),
-                              hintText: 'Senha',
-                              floatingLabelBehavior:
-                                  FloatingLabelBehavior.never,
-                              labelStyle: TextStyle(color: Colors.black),
-                              hintStyle: TextStyle(color: Colors.black),
+                            SizedBox(
+                              height:
+                                  MediaQuery.of(context).size.height * 0.035,
                             ),
-                          ),
-                          SizedBox(
-                            height: MediaQuery.of(context).size.height * 0.025,
-                          ),
-                          const Text(
-                            'Esqueceu a senha ?',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: ColorsConstants.brow,
-                            ),
-                          ),
-                          SizedBox(
-                            height: MediaQuery.of(context).size.height * 0.025,
-                          ),
-                          ElevatedButton(
-                            child: const Text('Acessar'),
-                            style: ElevatedButton.styleFrom(
-                              minimumSize: Size.fromHeight(
-                                MediaQuery.of(context).size.height * 0.065,
+                            TextFormField(
+                              controller: emailController,
+                              onTapOutside: (_) => unFocus(context),
+                              validator: Validatorless.multiple([
+                                Validatorless.required('E-mail obrigatório'),
+                                Validatorless.email('E-mail inválido'),
+                              ]),
+                              decoration: const InputDecoration(
+                                label: Text(
+                                  'E-mail',
+                                ),
+                                hintText: 'E-mail',
+                                floatingLabelBehavior:
+                                    FloatingLabelBehavior.never,
+                                labelStyle: TextStyle(color: Colors.black),
+                                hintStyle: TextStyle(color: Colors.black),
                               ),
                             ),
-                            onPressed: () {
-                              switch (formKey.currentState?.validate()) {
-                                case (false || null):
-                                  Messages.showError(
-                                      'Campos inválidos', context);
-                                  break;
-                                case true:
-                                  login(emailController.text,
-                                      passwordController.text);
-                              }
-                            },
-                          )
-                        ],
-                      ),
-                      Align(
-                        alignment: Alignment.bottomCenter,
-                        child: InkWell(
-                          child: const Text(
-                            'Criar Conta',
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w500,
-                                fontSize: 16),
-                          ),
-                          onTap: () {
-                            Navigator.of(context)
-                                .pushNamed('/auth/register/user');
-                          },
+                            SizedBox(
+                              height:
+                                  MediaQuery.of(context).size.height * 0.035,
+                            ),
+                            TextFormField(
+                              obscureText: true,
+                              controller: passwordController,
+                              validator: Validatorless.multiple([
+                                Validatorless.required('Senha obrigatória'),
+                                Validatorless.min(6,
+                                    'Senha deve conter pelo menos 6 caracteres'),
+                              ]),
+                              onTapOutside: (_) => unFocus(context),
+                              decoration: const InputDecoration(
+                                label: Text(
+                                  'Senha',
+                                ),
+                                hintText: 'Senha',
+                                floatingLabelBehavior:
+                                    FloatingLabelBehavior.never,
+                                labelStyle: TextStyle(color: Colors.black),
+                                hintStyle: TextStyle(color: Colors.black),
+                              ),
+                            ),
+                            SizedBox(
+                              height:
+                                  MediaQuery.of(context).size.height * 0.025,
+                            ),
+                            const Text(
+                              'Esqueceu a senha ?',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: ColorsConstants.brow,
+                              ),
+                            ),
+                            SizedBox(
+                              height:
+                                  MediaQuery.of(context).size.height * 0.025,
+                            ),
+                            ElevatedButton(
+                              child: const Text('Acessar'),
+                              style: ElevatedButton.styleFrom(
+                                minimumSize: Size.fromHeight(
+                                  MediaQuery.of(context).size.height * 0.065,
+                                ),
+                              ),
+                              onPressed: () {
+                                switch (formKey.currentState?.validate()) {
+                                  case (false || null):
+                                    Messages.showError(
+                                        'Campos inválidos', context);
+                                    break;
+                                  case true:
+                                    login(emailController.text,
+                                        passwordController.text);
+                                }
+                              },
+                            )
+                          ],
                         ),
-                      )
-                    ],
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: InkWell(
+                            child: const Text(
+                              'Criar Conta',
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 16),
+                            ),
+                            onTap: () {
+                              Navigator.of(context)
+                                  .pushNamed('/auth/register/user');
+                            },
+                          ),
+                        )
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

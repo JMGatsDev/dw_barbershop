@@ -8,16 +8,22 @@ part of 'employee_register_vm.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Cadastro de colaborador. Com [employee] preenchido, a tela edita esse
+/// colaborador (ou o próprio adm, se ele atende) em vez de criar um novo.
 
 @ProviderFor(EmployeeRegisterVm)
-final employeeRegisterVmProvider = EmployeeRegisterVmProvider._();
+final employeeRegisterVmProvider = EmployeeRegisterVmFamily._();
 
+/// Cadastro de colaborador. Com [employee] preenchido, a tela edita esse
+/// colaborador (ou o próprio adm, se ele atende) em vez de criar um novo.
 final class EmployeeRegisterVmProvider
     extends $NotifierProvider<EmployeeRegisterVm, EmployeeRegisterState> {
-  EmployeeRegisterVmProvider._()
+  /// Cadastro de colaborador. Com [employee] preenchido, a tela edita esse
+  /// colaborador (ou o próprio adm, se ele atende) em vez de criar um novo.
+  EmployeeRegisterVmProvider._(
+      {required EmployeeRegisterVmFamily super.from,
+      required UserModel? super.argument})
       : super(
-          from: null,
-          argument: null,
           retry: null,
           name: r'employeeRegisterVmProvider',
           isAutoDispose: true,
@@ -27,6 +33,13 @@ final class EmployeeRegisterVmProvider
 
   @override
   String debugGetCreateSourceHash() => _$employeeRegisterVmHash();
+
+  @override
+  String toString() {
+    return r'employeeRegisterVmProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -39,13 +52,59 @@ final class EmployeeRegisterVmProvider
       providerOverride: $SyncValueProvider<EmployeeRegisterState>(value),
     );
   }
+
+  @override
+  bool operator ==(Object other) {
+    return other is EmployeeRegisterVmProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
 String _$employeeRegisterVmHash() =>
-    r'3617e0520f50c585c0952770fe78c1d919893e07';
+    r'fb984e8b5ec2b4228241876e7765d0f22b2ed725';
+
+/// Cadastro de colaborador. Com [employee] preenchido, a tela edita esse
+/// colaborador (ou o próprio adm, se ele atende) em vez de criar um novo.
+
+final class EmployeeRegisterVmFamily extends $Family
+    with
+        $ClassFamilyOverride<EmployeeRegisterVm, EmployeeRegisterState,
+            EmployeeRegisterState, EmployeeRegisterState, UserModel?> {
+  EmployeeRegisterVmFamily._()
+      : super(
+          retry: null,
+          name: r'employeeRegisterVmProvider',
+          dependencies: null,
+          $allTransitiveDependencies: null,
+          isAutoDispose: true,
+        );
+
+  /// Cadastro de colaborador. Com [employee] preenchido, a tela edita esse
+  /// colaborador (ou o próprio adm, se ele atende) em vez de criar um novo.
+
+  EmployeeRegisterVmProvider call(
+    UserModel? employee,
+  ) =>
+      EmployeeRegisterVmProvider._(argument: employee, from: this);
+
+  @override
+  String toString() => r'employeeRegisterVmProvider';
+}
+
+/// Cadastro de colaborador. Com [employee] preenchido, a tela edita esse
+/// colaborador (ou o próprio adm, se ele atende) em vez de criar um novo.
 
 abstract class _$EmployeeRegisterVm extends $Notifier<EmployeeRegisterState> {
-  EmployeeRegisterState build();
+  late final _$args = ref.$arg as UserModel?;
+  UserModel? get employee => _$args;
+
+  EmployeeRegisterState build(
+    UserModel? employee,
+  );
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -55,6 +114,10 @@ abstract class _$EmployeeRegisterVm extends $Notifier<EmployeeRegisterState> {
         EmployeeRegisterState,
         Object?,
         Object?>;
-    return element.handleCreate(ref, build);
+    return element.handleCreate(
+        ref,
+        () => build(
+              _$args,
+            ));
   }
 }
