@@ -37,4 +37,17 @@ class HomeAdmVm extends _$HomeAdmVm {
   }
 
   Future<void> logout() => ref.read(logoutProvider.future).asyncLoader();
+
+  /// Exclui o colaborador e recarrega a lista. Devolve se deu certo.
+  Future<bool> deleteEmployee(int id) async {
+    final result =
+        await ref.read(userRepositoryProvider).deleteEmployee(id).asyncLoader();
+    switch (result) {
+      case Success():
+        ref.invalidateSelf();
+        return true;
+      case Failure():
+        return false;
+    }
+  }
 }

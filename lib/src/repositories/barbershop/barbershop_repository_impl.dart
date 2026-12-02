@@ -65,4 +65,31 @@ class BarbershopRepositoryImpl implements BarbershopRepository {
       );
     }
   }
+
+  @override
+  Future<Either<RepositoryException, Nil>> updateBarbershop(
+      ({
+        int id,
+        String email,
+        String name,
+        List<String> openingDays,
+        List<int> openingHours
+      }) data) async {
+    try {
+      // O PUT da API local junta estes campos com o registro existente.
+      await restClient.auth.put('/barbershop/${data.id}', data: {
+        'name': data.name,
+        'email': data.email,
+        'opening_days': data.openingDays,
+        'opening_hours': data.openingHours
+      });
+
+      return Success(value: nil);
+    } on DioException catch (e, s) {
+      log('Erro ao atualizar barbearia', error: e, stackTrace: s);
+      return Failure(
+        exception: RepositoryException(messages: 'Erro ao atualizar barbearia'),
+      );
+    }
+  }
 }

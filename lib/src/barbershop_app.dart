@@ -2,6 +2,8 @@ import 'package:asyncstate/asyncstate.dart';
 import 'package:dw_barbershop/src/core/ui/barbershop_nav_global_key.dart';
 import 'package:dw_barbershop/src/core/ui/barbershop_theme.dart';
 import 'package:dw_barbershop/src/core/ui/widgets/barbershop_loader.dart';
+import 'package:dw_barbershop/src/model/barbershop_model.dart';
+import 'package:dw_barbershop/src/model/user_model.dart';
 import 'package:dw_barbershop/src/module/auth/login/login_screen.dart';
 import 'package:dw_barbershop/src/module/auth/register/barbershop_register/barbershop_register_screen.dart';
 import 'package:dw_barbershop/src/module/auth/register/user_register/user_register_screen.dart';
@@ -30,11 +32,20 @@ class BarbershopApp extends StatelessWidget {
             routes: {
               '/': (_) => const SplashScreen(),
               '/auth/login': (_) => const LoginScreen(),
-              '/auth/register/barbershop': (_) => BarbershopRegisterScreen(),
+              '/auth/register/barbershop': (_) =>
+                  const BarbershopRegisterScreen(),
+              '/barbershop/edit': (context) => BarbershopRegisterScreen(
+                    barbershop: ModalRoute.of(context)!.settings.arguments
+                        as BarbershopModel,
+                  ),
               '/auth/register/user': (_) => const UserRegisterScreen(),
               '/home/adm': (_) => const HomeAdmScreen(),
               '/home/employee': (_) => const HomeEmployeeScreen(),
               '/employee/register': (_) => const EmployeeResgisterScreen(),
+              '/employee/edit': (context) => EmployeeResgisterScreen(
+                    employee:
+                        ModalRoute.of(context)!.settings.arguments as UserModel,
+                  ),
               '/schedule': (_) => const Center(child: ScheduleScreen()),
               '/employee/schedule': (_) => const ScheduleEmployeeScreen()
             },
