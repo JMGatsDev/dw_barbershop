@@ -44,3 +44,7 @@ app.*.map.json
 
 # Configuração local do Claude (não versionar)
 .claude/
+
+# API local (json_rest_server): config com a chave dos tokens e dados com senhas
+/api/config.yaml
+/api/database.json
