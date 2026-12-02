@@ -43,16 +43,28 @@ lib/src/
 - O token de acesso fica salvo no `shared_preferences` e é injetado nas requisições por um **interceptor do Dio**.
 
 ## ▶️ Como rodar
-Pré-requisitos: Flutter (Dart ≥ 3.5) e o **backend da DW Barbershop** rodando (API REST na porta 8080).
+Pré-requisitos: Flutter 3.47+ e um emulador Android (ou celular na mesma rede Wi-Fi).
 
-1. Em `lib/src/core/rest_client/rest_client.dart`, ajuste o `baseUrl` para o endereço do seu backend.
-   (Em emulador Android, `http://10.0.2.2:8080` aponta para o seu computador.)
-2. Rode:
-   ```bash
-   flutter pub get
-   dart run build_runner build -d
-   flutter run
-   ```
+A API fica na pasta [`api/`](api/README.md) e roda **só na sua máquina** (porta 8080), com o [json_rest_server](https://pub.dev/packages/json_rest_server). Não há servidor público.
+
+**Jeito mais rápido (Windows):** sobe a API numa janela própria e roda o app no emulador.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\rodar.ps1
+```
+
+**No VS Code:** aperte **F5**. A tarefa "Subir API" sobe a API antes de rodar o app.
+
+**Manual:**
+```bash
+flutter pub get
+powershell -ExecutionPolicy Bypass -File api/iniciar.ps1   # em outro terminal
+flutter run --dart-define=API_URL=http://10.0.2.2:8080
+```
+
+O endereço da API vem do `API_URL`. O padrão é `http://10.0.2.2:8080`, que no emulador Android aponta para o seu computador.
+Em celular físico, use o IP do seu PC na rede: `.\rodar.ps1 -ApiUrl http://<ip-do-pc>:8080` (não commite esse IP).
+
+Na primeira execução, o `api/iniciar.ps1` cria `api/config.yaml` (com uma chave gerada na hora) e `api/database.json` (banco vazio). Os dois ficam fora do Git.
 
 ## 📚 O que aprendi
 Projeto feito durante a Dart Week. Pratiquei **Riverpod com geração de código**, **MVVM**, tratamento de erros com **Either** e autenticação com **interceptor no Dio**.

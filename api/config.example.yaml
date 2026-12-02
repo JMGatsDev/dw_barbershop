@@ -1,0 +1,17 @@
+# Modelo de configuração do json_rest_server.
+# O script iniciar.ps1 copia este arquivo para config.yaml (fora do Git) e troca a
+# chave abaixo por uma gerada na hora. Não coloque chaves reais neste modelo.
+name: DW Barbershop API
+port: 8080
+host: 0.0.0.0
+database: database.json
+idType: int
+
+auth:
+  jwtSecret: TROCADA_PELO_INICIAR_PS1
+  jwtExpire: 86400
+  unauthorizedStatusCode: 403
+  urlSkip:
+    # Cadastro do administrador acontece antes do login.
+    - /users:
+        method: post
