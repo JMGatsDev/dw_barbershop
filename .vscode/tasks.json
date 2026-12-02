@@ -1,0 +1,35 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            // Sobe a API local (api/iniciar.ps1) num terminal próprio do VS Code.
+            // Se a API já estiver rodando, a tarefa só avisa e termina.
+            "label": "Subir API",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/api/iniciar.ps1"
+            ],
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            },
+            "problemMatcher": {
+                "owner": "dw-barbershop-api",
+                "pattern": {
+                    "regexp": "^__nunca_casa__$"
+                },
+                "background": {
+                    "activesBegins": true,
+                    "beginsPattern": "^(Subindo a API|API ja esta rodando)",
+                    "endsPattern": "(Server started|API ja esta rodando)"
+                }
+            }
+        }
+    ]
+}
