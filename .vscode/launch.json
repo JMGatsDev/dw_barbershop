@@ -2,24 +2,34 @@
     // Use IntelliSense to learn about possible attributes.
     // Hover to view descriptions of existing attributes.
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    //
+    // "Subir API" (tasks.json) sobe a API local antes de rodar o app.
+    // API_URL padrão: o PC visto pelo emulador Android. Para celular físico,
+    // troque por http://<ip-do-pc-na-rede>:8080 só na sua máquina (não commitar).
     "version": "0.2.0",
     "configurations": [
         {
             "name": "dw_barbershop",
             "request": "launch",
-            "type": "dart"
+            "type": "dart",
+            "preLaunchTask": "Subir API",
+            "toolArgs": ["--dart-define=API_URL=http://10.0.2.2:8080"]
         },
         {
             "name": "dw_barbershop (profile mode)",
             "request": "launch",
             "type": "dart",
-            "flutterMode": "profile"
+            "flutterMode": "profile",
+            "preLaunchTask": "Subir API",
+            "toolArgs": ["--dart-define=API_URL=http://10.0.2.2:8080"]
         },
         {
             "name": "dw_barbershop (release mode)",
             "request": "launch",
             "type": "dart",
-            "flutterMode": "release"
+            "flutterMode": "release",
+            "preLaunchTask": "Subir API",
+            "toolArgs": ["--dart-define=API_URL=http://10.0.2.2:8080"]
         }
     ]
 }
