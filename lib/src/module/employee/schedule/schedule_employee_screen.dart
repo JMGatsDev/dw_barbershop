@@ -3,10 +3,8 @@ import 'dart:developer';
 import 'package:dw_barbershop/src/core/ui/constants.dart';
 import 'package:dw_barbershop/src/core/ui/widgets/barbershop_loader.dart';
 import 'package:dw_barbershop/src/model/user_model.dart';
-import 'package:dw_barbershop/src/module/employee/employee_register_vm.dart';
 import 'package:dw_barbershop/src/module/employee/schedule/appointment_ds.dart';
 import 'package:dw_barbershop/src/module/employee/schedule/employee_schedule_vm.dart';
-import 'package:dw_barbershop/src/module/schedule/schedule_vm.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -84,7 +82,7 @@ class _ScheduleEmployeeScreenState
                                       'Cliente : ${calendarTapDetails.appointments?.first.subject}',
                                     ),
                                     Text(
-                                      'Horário : ${dateFormart.format(
+                                      'HorÃ¡rio : ${dateFormart.format(
                                         calendarTapDetails.date ??
                                             DateTime.now(),
                                       )}',
