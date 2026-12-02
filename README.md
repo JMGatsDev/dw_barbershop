@@ -13,14 +13,18 @@ App Flutter para **gestão de barbearias**: o dono cadastra a barbearia e a equi
 ## ✨ Funcionalidades
 - **Login e cadastro** do administrador e **cadastro da barbearia** (dias e horários de funcionamento)
 - **Cadastro de colaboradores**, com os dias e horários de trabalho de cada um
+- **Busca de colaborador** pelo nome na home do administrador
+- **Edição** dos dados da barbearia e dos colaboradores
+- **Exclusão de colaborador**, que apaga junto os agendamentos dele
 - **Dois perfis de acesso:** administrador (vê toda a equipe) e colaborador (vê a própria agenda)
 - **Agendamento de clientes**, escolhendo data e horário disponíveis
 - **Agenda do colaborador** em visualização de calendário
+- **Visual próprio:** tema claro em tons de bege e marrom, cartões e avatar com as iniciais de cada pessoa
 
 ## 🛠️ Tecnologias
 | Área | Pacotes |
 |---|---|
-| Estado e injeção de dependência | `flutter_riverpod`, `riverpod_annotation` (com geração de código) |
+| Estado e injeção de dependência | `flutter_riverpod` 3, `riverpod_annotation` (com geração de código) |
 | Estado assíncrono / loaders | `asyncstate`, `loading_animation_widget` |
 | HTTP e autenticação | `dio` (com interceptor de token), `shared_preferences` |
 | Formulários e mensagens | `validatorless`, `top_snackbar_flutter` |
@@ -67,7 +71,7 @@ Em celular físico, use o IP do seu PC na rede: `.\rodar.ps1 -ApiUrl http://<ip-
 Na primeira execução, o `api/iniciar.ps1` cria `api/config.yaml` (com uma chave gerada na hora) e `api/database.json` (banco vazio). Os dois ficam fora do Git.
 
 ## 📚 O que aprendi
-Projeto feito durante a Dart Week. Pratiquei **Riverpod com geração de código**, **MVVM**, tratamento de erros com **Either** e autenticação com **interceptor no Dio**.
+Projeto feito durante a Dart Week e depois atualizado para o Flutter 3.47 e o Riverpod 3, ganhando busca, edição, exclusão e um visual novo. Pratiquei **Riverpod com geração de código**, **MVVM**, tratamento de erros com **Either** e autenticação com **interceptor no Dio**.
 
 ---
 Desenvolvido por **João Marcos Gatis**. [Portfólio](https://jmgatsdev.github.io) · [LinkedIn](https://www.linkedin.com/in/joaomarcosgatis/)
