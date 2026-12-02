@@ -43,17 +43,40 @@ class _ScheduleCalendarState extends State<ScheduleCalendar> {
 
   @override
   Widget build(BuildContext context) {
+    const dayText = TextStyle(
+      fontSize: 13,
+      fontWeight: FontWeight.w500,
+      color: ColorsConstants.textDark,
+    );
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
       decoration: BoxDecoration(
-        color: const Color(0xffe6e2e9),
-        borderRadius: BorderRadius.circular(20),
+        color: ColorsConstants.background,
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         children: [
           TableCalendar(
             availableGestures: AvailableGestures.none,
-            headerStyle: const HeaderStyle(titleCentered: true),
+            headerStyle: const HeaderStyle(
+              titleCentered: true,
+              formatButtonVisible: false,
+              titleTextStyle: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: ColorsConstants.textDark,
+              ),
+              leftChevronIcon:
+                  Icon(Icons.chevron_left_rounded, color: ColorsConstants.brow),
+              rightChevronIcon: Icon(Icons.chevron_right_rounded,
+                  color: ColorsConstants.brow),
+            ),
+            daysOfWeekStyle: const DaysOfWeekStyle(
+              weekdayStyle:
+                  TextStyle(fontSize: 12, color: ColorsConstants.textMuted),
+              weekendStyle:
+                  TextStyle(fontSize: 12, color: ColorsConstants.textMuted),
+            ),
             focusedDay: DateTime.now(),
             firstDay: DateTime.utc(2010, 01, 01),
             lastDay: DateTime.now().add(
@@ -78,15 +101,28 @@ class _ScheduleCalendarState extends State<ScheduleCalendar> {
               return isSameDay(selectedDay, day);
             },
             calendarStyle: CalendarStyle(
-                selectedDecoration: const BoxDecoration(
-                  color: ColorsConstants.brow,
-                  shape: BoxShape.circle,
-                ),
-                todayDecoration: BoxDecoration(
-                  color: ColorsConstants.brow.withValues(alpha: 0.4),
-                  shape: BoxShape.circle,
-                )),
+              outsideDaysVisible: false,
+              defaultTextStyle: dayText,
+              weekendTextStyle: dayText,
+              disabledTextStyle: const TextStyle(
+                fontSize: 13,
+                color: Color(0xFFC9C3B8),
+              ),
+              selectedTextStyle: dayText.copyWith(
+                  color: Colors.white, fontWeight: FontWeight.w600),
+              todayTextStyle: dayText.copyWith(
+                  color: ColorsConstants.brow, fontWeight: FontWeight.w600),
+              selectedDecoration: const BoxDecoration(
+                color: ColorsConstants.brow,
+                shape: BoxShape.circle,
+              ),
+              todayDecoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: ColorsConstants.brow),
+              ),
+            ),
           ),
+          const SizedBox(height: 4),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -94,15 +130,13 @@ class _ScheduleCalendarState extends State<ScheduleCalendar> {
                 onPressed: () {
                   widget.cancelPressed();
                 },
-                child: const Text(
-                  'Cancelar',
-                  style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: ColorsConstants.brow),
-                ),
+                child: const Text('Cancelar'),
               ),
-              TextButton(
+              const SizedBox(width: 8),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(110, 40),
+                ),
                 onPressed: () {
                   if (selectedDay == null) {
                     Messages.showError('Por favor seleceione um dia', context);
@@ -110,13 +144,7 @@ class _ScheduleCalendarState extends State<ScheduleCalendar> {
                   }
                   widget.okPressed(selectedDay!);
                 },
-                child: const Text(
-                  'ok',
-                  style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: ColorsConstants.brow),
-                ),
+                child: const Text('Confirmar'),
               ),
             ],
           )

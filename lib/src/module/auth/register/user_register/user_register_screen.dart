@@ -1,4 +1,6 @@
 import 'package:dw_barbershop/src/core/ui/helpers/messages.dart';
+import 'package:dw_barbershop/src/core/ui/widgets/form_intro.dart';
+import 'package:dw_barbershop/src/core/ui/widgets/section_card.dart';
 import 'package:dw_barbershop/src/module/auth/register/user_register/user_register_vm.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -51,92 +53,106 @@ class _UserRegisterScreenState extends ConsumerState<UserRegisterScreen> {
       appBar: AppBar(
         title: const Text('Criar conta'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(30.0),
-        child: SingleChildScrollView(
-          child: Form(
-            key: formKey,
-            child: Column(
-              children: [
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.035,
-                ),
-                TextFormField(
-                  onTapOutside: (_) => unFocus(context),
-                  controller: nameController,
-                  decoration: const InputDecoration(
-                    label: Text('Nome'),
-                  ),
-                  validator: Validatorless.required('Nome Obrigatório'),
-                ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.035,
-                ),
-                TextFormField(
-                  onTapOutside: (_) => unFocus(context),
-                  controller: emailController,
-                  validator: Validatorless.multiple(
-                    [
-                      Validatorless.required('E-mail obrigatório'),
-                      Validatorless.email('E-mail invalido')
-                    ],
-                  ),
-                  decoration: const InputDecoration(
-                    label: Text('E-mail'),
-                  ),
-                ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.035,
-                ),
-                TextFormField(
-                  onTapOutside: (_) => unFocus(context),
-                  controller: passwordController,
-                  obscureText: true,
-                  validator: Validatorless.multiple([
-                    Validatorless.required('Senha obrigatoria'),
-                    Validatorless.min(
-                        6, 'Senha deve ter no minimo 6 caracteres')
-                  ]),
-                  decoration: const InputDecoration(
-                    label: Text('Senha'),
-                  ),
-                ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.035,
-                ),
-                TextFormField(
-                  onTapOutside: (_) => unFocus(context),
-                  validator: Validatorless.multiple([
-                    Validatorless.required('Senha obrigatoria'),
-                    Validatorless.compare(passwordController, 'Senha diferente')
-                  ]),
-                  obscureText: true,
-                  decoration: const InputDecoration(
-                    label: Text('Confirmar senha'),
-                  ),
-                ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.035,
-                ),
-                ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      minimumSize: Size.fromHeight(
-                          MediaQuery.of(context).size.height * 0.065),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
+        child: Form(
+          key: formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const FormIntro(
+                title: 'Seja bem-vindo',
+                subtitle:
+                    'Crie a conta do administrador. Depois você cadastra a barbearia.',
+              ),
+              SectionCard(
+                title: 'Seus dados',
+                icon: Icons.person_outline_rounded,
+                child: Column(
+                  children: [
+                    TextFormField(
+                      onTapOutside: (_) => unFocus(context),
+                      controller: nameController,
+                      textInputAction: TextInputAction.next,
+                      decoration: const InputDecoration(
+                        label: Text('Nome'),
+                      ),
+                      validator: Validatorless.required('Nome Obrigatório'),
                     ),
-                    onPressed: () {
-                      switch (formKey.currentState?.validate()) {
-                        case null || false:
-                          Messages.showError('Formulário Invalido', context);
-                        case true:
-                          userRegisterVm.register(
-                              name: nameController.text,
-                              email: emailController.text,
-                              password: passwordController.text);
-                      }
-                    },
-                    child: Text('Criar Conta'))
-              ],
-            ),
+                    const SizedBox(height: 14),
+                    TextFormField(
+                      onTapOutside: (_) => unFocus(context),
+                      controller: emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      validator: Validatorless.multiple(
+                        [
+                          Validatorless.required('E-mail obrigatório'),
+                          Validatorless.email('E-mail invalido')
+                        ],
+                      ),
+                      decoration: const InputDecoration(
+                        label: Text('E-mail'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              SectionCard(
+                title: 'Senha de acesso',
+                subtitle: 'Mínimo de 6 caracteres',
+                icon: Icons.lock_outline_rounded,
+                child: Column(
+                  children: [
+                    TextFormField(
+                      onTapOutside: (_) => unFocus(context),
+                      controller: passwordController,
+                      obscureText: true,
+                      textInputAction: TextInputAction.next,
+                      validator: Validatorless.multiple([
+                        Validatorless.required('Senha obrigatoria'),
+                        Validatorless.min(
+                            6, 'Senha deve ter no minimo 6 caracteres')
+                      ]),
+                      decoration: const InputDecoration(
+                        label: Text('Senha'),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    TextFormField(
+                      onTapOutside: (_) => unFocus(context),
+                      validator: Validatorless.multiple([
+                        Validatorless.required('Senha obrigatoria'),
+                        Validatorless.compare(
+                            passwordController, 'Senha diferente')
+                      ]),
+                      obscureText: true,
+                      decoration: const InputDecoration(
+                        label: Text('Confirmar senha'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 28),
+              ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(54),
+                  ),
+                  onPressed: () {
+                    switch (formKey.currentState?.validate()) {
+                      case null || false:
+                        Messages.showError('Formulário Invalido', context);
+                      case true:
+                        userRegisterVm.register(
+                            name: nameController.text,
+                            email: emailController.text,
+                            password: passwordController.text);
+                    }
+                  },
+                  child: const Text('Criar conta'))
+            ],
           ),
         ),
       ),

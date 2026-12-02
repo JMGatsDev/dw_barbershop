@@ -1,3 +1,4 @@
+import 'package:dw_barbershop/src/core/ui/widgets/section_card.dart';
 import 'package:flutter/material.dart';
 
 import '../constants.dart';
@@ -9,6 +10,8 @@ class HoursPanel extends StatefulWidget {
     required this.endTime,
     required this.onHourPressed,
     this.enableTimes,
+    this.selectedTimes,
+    this.title = 'Horários de atendimento',
   }) : singleSelection = false;
   const HoursPanel.singleSelection({
     super.key,
@@ -16,12 +19,18 @@ class HoursPanel extends StatefulWidget {
     required this.endTime,
     required this.onHourPressed,
     this.enableTimes,
-  }) : singleSelection = true;
+    this.title = 'Horário',
+  })  : singleSelection = true,
+        selectedTimes = null;
   final bool singleSelection;
   final int startTime;
   final int endTime;
   final ValueChanged<int> onHourPressed;
   final List<int>? enableTimes;
+  final String title;
+
+  /// Horários que já começam marcados (tela de edição).
+  final List<int>? selectedTimes;
 
   @override
   State<HoursPanel> createState() => _HoursPanelState();
@@ -29,53 +38,54 @@ class HoursPanel extends StatefulWidget {
 
 class _HoursPanelState extends State<HoursPanel> {
   int? lastSelection;
+
+  static const _columns = 4;
+  static const _spacing = 8.0;
+
   @override
   Widget build(BuildContext context) {
-    double height = MediaQuery.of(context).size.height;
-    double width = MediaQuery.of(context).size.width;
-    return Column(
-      children: [
-        const Text(
-          'Selecione os horários de atendimento',
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        SizedBox(
-          height: height * 0.02,
-        ),
-        Wrap(
-          spacing: 8,
-          runSpacing: 16,
-          children: [
-            for (int i = widget.startTime; i <= widget.endTime; i++)
-              TimeButton(
-                enableTimes: widget.enableTimes,
-                onPressed: (timeSelected) {
-                  widget.onHourPressed(timeSelected);
-                  setState(
-                    () {
-                      if (widget.singleSelection) {
-                        if (lastSelection == timeSelected) {
-                          lastSelection = null;
-                        } else {
-                          lastSelection = timeSelected;
+    return SectionCard(
+      title: widget.title,
+      subtitle: widget.singleSelection
+          ? 'Escolha um horário livre'
+          : 'Toque para marcar ou desmarcar',
+      icon: Icons.schedule_rounded,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final buttonWidth =
+              (constraints.maxWidth - _spacing * (_columns - 1)) / _columns;
+          return Wrap(
+            spacing: _spacing,
+            runSpacing: _spacing,
+            children: [
+              for (int i = widget.startTime; i <= widget.endTime; i++)
+                TimeButton(
+                  enableTimes: widget.enableTimes,
+                  onPressed: (timeSelected) {
+                    widget.onHourPressed(timeSelected);
+                    setState(
+                      () {
+                        if (widget.singleSelection) {
+                          if (lastSelection == timeSelected) {
+                            lastSelection = null;
+                          } else {
+                            lastSelection = timeSelected;
+                          }
                         }
-                      }
-                    },
-                  );
-                },
-                value: i,
-                width: width,
-                height: height,
-                text: '${i.toString().padLeft(2, '0')}:00',
-                singleSelection: widget.singleSelection,
-                timeSelected: lastSelection,
-              ),
-          ],
-        )
-      ],
+                      },
+                    );
+                  },
+                  value: i,
+                  initialSelected: widget.selectedTimes?.contains(i) ?? false,
+                  width: buttonWidth,
+                  text: '${i.toString().padLeft(2, '0')}:00',
+                  singleSelection: widget.singleSelection,
+                  timeSelected: lastSelection,
+                ),
+            ],
+          );
+        },
+      ),
     );
   }
 }
@@ -84,36 +94,37 @@ class TimeButton extends StatefulWidget {
   const TimeButton({
     super.key,
     required this.width,
-    required this.height,
     required this.text,
     required this.onPressed,
     required this.value,
     this.enableTimes,
     required this.singleSelection,
     required this.timeSelected,
+    this.initialSelected = false,
   });
   final ValueChanged<int> onPressed;
   final int value;
   final String text;
   final double width;
-  final double height;
   final List<int>? enableTimes;
   final bool singleSelection;
   final int? timeSelected;
+
+  /// Se o horário já começa marcado (tela de edição).
+  final bool initialSelected;
 
   @override
   State<TimeButton> createState() => _TimeButtonState();
 }
 
 class _TimeButtonState extends State<TimeButton> {
-  var selected = false;
+  late var selected = widget.initialSelected;
   @override
   Widget build(BuildContext context) {
     final TimeButton(
       :value,
       :text,
       :enableTimes,
-      :onPressed,
       :singleSelection,
       :timeSelected
     ) = widget;
@@ -127,39 +138,59 @@ class _TimeButtonState extends State<TimeButton> {
       }
     }
 
-    final textColor = selected ? Colors.white : ColorsConstants.brow;
-    var buttonColor = selected ? ColorsConstants.brow : Colors.white;
-    final buttonBorderColor =
-        selected ? ColorsConstants.brow : ColorsConstants.grey;
-
     final disableTime = enableTimes != null && !enableTimes.contains(value);
-    if (disableTime) {
-      buttonColor = Colors.grey[400]!;
-    }
-    return InkWell(
-      borderRadius: BorderRadius.circular(8),
-      onTap: disableTime
-          ? null
-          : () {
-              setState(() {
-                widget.onPressed(value);
-                selected = !selected;
-              });
-            },
-      child: Container(
-        width: widget.width * 0.2,
-        height: widget.height * 0.05,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          color: buttonColor,
-          border: Border.all(color: buttonBorderColor),
+
+    final (background, border, textColor) = switch ((disableTime, selected)) {
+      (true, _) => (
+          ColorsConstants.disabled,
+          ColorsConstants.disabled,
+          ColorsConstants.grey
         ),
-        child: Center(
-            child: Text(
-          text,
-          style: TextStyle(
-              fontSize: 12, color: textColor, fontWeight: FontWeight.w500),
-        )),
+      (false, true) => (
+          ColorsConstants.brow,
+          ColorsConstants.brow,
+          Colors.white
+        ),
+      (false, false) => (
+          Colors.white,
+          ColorsConstants.border,
+          ColorsConstants.textDark
+        ),
+    };
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: disableTime
+            ? null
+            : () {
+                setState(() {
+                  widget.onPressed(value);
+                  selected = !selected;
+                });
+              },
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          width: widget.width,
+          height: 44,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            color: background,
+            border: Border.all(color: border),
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: 13,
+              color: textColor,
+              fontWeight: FontWeight.w600,
+              decoration: disableTime ? TextDecoration.lineThrough : null,
+              decorationColor: ColorsConstants.grey,
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -8,16 +8,22 @@ part of 'barbershop_register_vm.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Cadastro da barbearia. Com [barbershop] preenchido, a tela edita essa
+/// barbearia em vez de criar uma nova.
 
 @ProviderFor(BarbershopRegisterVm)
-final barbershopRegisterVmProvider = BarbershopRegisterVmProvider._();
+final barbershopRegisterVmProvider = BarbershopRegisterVmFamily._();
 
+/// Cadastro da barbearia. Com [barbershop] preenchido, a tela edita essa
+/// barbearia em vez de criar uma nova.
 final class BarbershopRegisterVmProvider
     extends $NotifierProvider<BarbershopRegisterVm, BarbershopRegisterState> {
-  BarbershopRegisterVmProvider._()
+  /// Cadastro da barbearia. Com [barbershop] preenchido, a tela edita essa
+  /// barbearia em vez de criar uma nova.
+  BarbershopRegisterVmProvider._(
+      {required BarbershopRegisterVmFamily super.from,
+      required BarbershopModel? super.argument})
       : super(
-          from: null,
-          argument: null,
           retry: null,
           name: r'barbershopRegisterVmProvider',
           isAutoDispose: true,
@@ -27,6 +33,13 @@ final class BarbershopRegisterVmProvider
 
   @override
   String debugGetCreateSourceHash() => _$barbershopRegisterVmHash();
+
+  @override
+  String toString() {
+    return r'barbershopRegisterVmProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -39,14 +52,64 @@ final class BarbershopRegisterVmProvider
       providerOverride: $SyncValueProvider<BarbershopRegisterState>(value),
     );
   }
+
+  @override
+  bool operator ==(Object other) {
+    return other is BarbershopRegisterVmProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
 String _$barbershopRegisterVmHash() =>
-    r'df71ea3481d843c04044a5ccdc366ca471709b97';
+    r'bb7097c6e7cb572500446d03ecb9faa59f3c80d6';
+
+/// Cadastro da barbearia. Com [barbershop] preenchido, a tela edita essa
+/// barbearia em vez de criar uma nova.
+
+final class BarbershopRegisterVmFamily extends $Family
+    with
+        $ClassFamilyOverride<
+            BarbershopRegisterVm,
+            BarbershopRegisterState,
+            BarbershopRegisterState,
+            BarbershopRegisterState,
+            BarbershopModel?> {
+  BarbershopRegisterVmFamily._()
+      : super(
+          retry: null,
+          name: r'barbershopRegisterVmProvider',
+          dependencies: null,
+          $allTransitiveDependencies: null,
+          isAutoDispose: true,
+        );
+
+  /// Cadastro da barbearia. Com [barbershop] preenchido, a tela edita essa
+  /// barbearia em vez de criar uma nova.
+
+  BarbershopRegisterVmProvider call(
+    BarbershopModel? barbershop,
+  ) =>
+      BarbershopRegisterVmProvider._(argument: barbershop, from: this);
+
+  @override
+  String toString() => r'barbershopRegisterVmProvider';
+}
+
+/// Cadastro da barbearia. Com [barbershop] preenchido, a tela edita essa
+/// barbearia em vez de criar uma nova.
 
 abstract class _$BarbershopRegisterVm
     extends $Notifier<BarbershopRegisterState> {
-  BarbershopRegisterState build();
+  late final _$args = ref.$arg as BarbershopModel?;
+  BarbershopModel? get barbershop => _$args;
+
+  BarbershopRegisterState build(
+    BarbershopModel? barbershop,
+  );
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -57,6 +120,10 @@ abstract class _$BarbershopRegisterVm
         BarbershopRegisterState,
         Object?,
         Object?>;
-    return element.handleCreate(ref, build);
+    return element.handleCreate(
+        ref,
+        () => build(
+              _$args,
+            ));
   }
 }
