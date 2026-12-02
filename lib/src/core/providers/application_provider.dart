@@ -18,18 +18,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 part 'application_provider.g.dart';
 
 @Riverpod(keepAlive: true)
-RestClient restClient(RestClientRef ref) => RestClient();
+RestClient restClient(Ref ref) => RestClient();
 
 @Riverpod(keepAlive: true)
-UserRepository userRepository(UserRepositoryRef ref) =>
+UserRepository userRepository(Ref ref) =>
     UserRepositoryImpl(restClient: ref.read(restClientProvider));
 
 @Riverpod(keepAlive: true)
-UserLoginService userLoginService(UserLoginServiceRef ref) =>
+UserLoginService userLoginService(Ref ref) =>
     UserLoginServiceImpl(userRepository: ref.read(userRepositoryProvider));
 
 @Riverpod(keepAlive: true)
-Future<UserModel> getMe(GetMeRef ref) async {
+Future<UserModel> getMe(Ref ref) async {
   final result = await ref.watch(userRepositoryProvider).me();
 
   return switch (result) {
@@ -39,13 +39,13 @@ Future<UserModel> getMe(GetMeRef ref) async {
 }
 
 @Riverpod(keepAlive: true)
-BarbershopRepository barbershopRepository(BarbershopRepositoryRef ref) =>
+BarbershopRepository barbershopRepository(Ref ref) =>
     BarbershopRepositoryImpl(
       restClient: ref.watch(restClientProvider),
     );
 
 @Riverpod(keepAlive: true)
-Future<BarbershopModel> getMyBarbershop(GetMyBarbershopRef ref) async {
+Future<BarbershopModel> getMyBarbershop(Ref ref) async {
   final userModel = await ref.watch(getMeProvider.future);
 
   final barbershopRepository = ref.watch(barbershopRepositoryProvider);
@@ -58,7 +58,7 @@ Future<BarbershopModel> getMyBarbershop(GetMyBarbershopRef ref) async {
 }
 
 @riverpod
-Future<void> logout(LogoutRef ref) async {
+Future<void> logout(Ref ref) async {
   final token = await SharedPreferences.getInstance();
   token.clear();
   ref.invalidate(getMeProvider);
@@ -68,5 +68,5 @@ Future<void> logout(LogoutRef ref) async {
 }
 
 @riverpod
-ScheduleRepository scheduleRepository(ScheduleRepositoryRef ref) =>
+ScheduleRepository scheduleRepository(Ref ref) =>
     ScheduleRepositoryImpl(restClient: ref.read(restClientProvider));

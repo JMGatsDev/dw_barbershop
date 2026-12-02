@@ -53,8 +53,8 @@ class BarbershopRepositoryImpl implements BarbershopRepository {
         'user_id': '#userAuthRef',
         'name': data.name,
         'email': data.email,
-        'openingDays': data.openingDays,
-        'openingHours': data.openingHours
+        'opening_days': data.openingDays,
+        'opening_hours': data.openingHours
       });
 
       return Success(value: nil);

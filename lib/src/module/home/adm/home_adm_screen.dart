@@ -21,8 +21,10 @@ class HomeAdmScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton(
         shape: const CircleBorder(),
         backgroundColor: ColorsConstants.brow,
-        onPressed: () {
-          Navigator.of(context).pushNamed('/employee/register');
+        onPressed: () async {
+          // Espera voltar do cadastro para recarregar a lista com o novo colaborador.
+          await Navigator.of(context).pushNamed('/employee/register');
+          if (!context.mounted) return;
           ref.invalidate(getMeProvider);
           ref.invalidate(homeAdmVmProvider);
         },

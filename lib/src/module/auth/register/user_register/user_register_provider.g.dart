@@ -6,23 +6,49 @@ part of 'user_register_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$userRegisterAdmServiceHash() =>
-    r'bb7de368db3af321bd5c0ea91c26d777f84b067b';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [userRegisterAdmService].
 @ProviderFor(userRegisterAdmService)
-final userRegisterAdmServiceProvider =
-    AutoDisposeProvider<UserRegisterAdmService>.internal(
-  userRegisterAdmService,
-  name: r'userRegisterAdmServiceProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$userRegisterAdmServiceHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final userRegisterAdmServiceProvider = UserRegisterAdmServiceProvider._();
 
-typedef UserRegisterAdmServiceRef
-    = AutoDisposeProviderRef<UserRegisterAdmService>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
+final class UserRegisterAdmServiceProvider extends $FunctionalProvider<
+    UserRegisterAdmService,
+    UserRegisterAdmService,
+    UserRegisterAdmService> with $Provider<UserRegisterAdmService> {
+  UserRegisterAdmServiceProvider._()
+      : super(
+          from: null,
+          argument: null,
+          retry: null,
+          name: r'userRegisterAdmServiceProvider',
+          isAutoDispose: true,
+          dependencies: null,
+          $allTransitiveDependencies: null,
+        );
+
+  @override
+  String debugGetCreateSourceHash() => _$userRegisterAdmServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<UserRegisterAdmService> $createElement(
+          $ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  UserRegisterAdmService create(Ref ref) {
+    return userRegisterAdmService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(UserRegisterAdmService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<UserRegisterAdmService>(value),
+    );
+  }
+}
+
+String _$userRegisterAdmServiceHash() =>
+    r'3fc7cce87e9c4bffbc283df737d20246d9ac6a79';
