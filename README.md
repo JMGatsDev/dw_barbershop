@@ -2,13 +2,26 @@
 
 App Flutter para **gestão de barbearias**: o dono cadastra a barbearia e a equipe, e cada barbeiro tem a própria agenda de atendimentos.
 
-<!-- Prints: adicionar imagens em docs/prints/ e descomentar
 <p align="center">
-  <img src="docs/prints/login.png" width="230">
-  <img src="docs/prints/home_adm.png" width="230">
-  <img src="docs/prints/agenda.png" width="230">
+  <img src="docs/prints/3_home_adm.jpg" width="230" alt="Home do administrador">
+  <img src="docs/prints/5_agendar_cliente.jpg" width="230" alt="Agendar cliente">
+  <img src="docs/prints/6_agenda.jpg" width="230" alt="Agenda do colaborador">
 </p>
--->
+
+<p align="center">
+  <a href="https://jmgatsdev.github.io/#/projeto/barbershop"><b>Ver todas as telas no meu portfólio</b></a>
+</p>
+
+<details>
+<summary>Mais telas</summary>
+<p align="center">
+  <img src="docs/prints/1_login.jpg" width="180" alt="Login">
+  <img src="docs/prints/2_criar_conta.jpg" width="180" alt="Criar conta">
+  <img src="docs/prints/4_editar_colaborador.jpg" width="180" alt="Editar colaborador">
+  <img src="docs/prints/7_detalhe_agendamento.jpg" width="180" alt="Detalhe do agendamento">
+  <img src="docs/prints/8_home_colaborador.jpg" width="180" alt="Home do colaborador">
+</p>
+</details>
 
 ## ✨ Funcionalidades
 - **Login e cadastro** do administrador e **cadastro da barbearia** (dias e horários de funcionamento)
