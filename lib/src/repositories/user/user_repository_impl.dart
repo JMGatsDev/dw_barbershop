@@ -204,6 +204,13 @@ class UserRepositoryImpl implements UserRepository {
   Future<Either<RepositoryException, Nil>> deleteEmployee(int id) async {
     try {
       await restClient.auth.delete('/users/$id');
+      // A API não apaga em cascata: remove os agendamentos do colaborador.
+      // Vem depois do usuário para nunca apagar a agenda de quem continua.
+      final Response(:List data) = await restClient.auth
+          .get('/schedules', queryParameters: {'user_id': id});
+      for (final schedule in data) {
+        await restClient.auth.delete('/schedules/${schedule['id']}');
+      }
       return Success(value: nil);
     } on DioException catch (e, s) {
       log('Erro ao excluir colaborador', error: e, stackTrace: s);
