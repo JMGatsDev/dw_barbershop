@@ -7,7 +7,7 @@ part 'home_employee_provider.g.dart';
 
 @riverpod
 Future<int> getTotalSchedulesToday(
-    GetTotalSchedulesTodayRef ref, int userId) async {
+    Ref ref, int userId) async {
   final DateTime(:year, :month, :day) = DateTime.now();
 
   final filter = (

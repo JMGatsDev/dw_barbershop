@@ -25,7 +25,7 @@ class _ScheduleCalendarState extends State<ScheduleCalendar> {
   int convetWeekDay(String weekDay) {
     return switch (weekDay.toLowerCase()) {
       'seg' => DateTime.monday,
-      'ter' => DateTime.thursday,
+      'ter' => DateTime.tuesday,
       'qua' => DateTime.wednesday,
       'qui' => DateTime.thursday,
       'sex' => DateTime.friday,
@@ -83,7 +83,7 @@ class _ScheduleCalendarState extends State<ScheduleCalendar> {
                   shape: BoxShape.circle,
                 ),
                 todayDecoration: BoxDecoration(
-                  color: ColorsConstants.brow.withOpacity(0.4),
+                  color: ColorsConstants.brow.withValues(alpha: 0.4),
                   shape: BoxShape.circle,
                 )),
           ),

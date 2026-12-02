@@ -6,155 +6,81 @@ part of 'home_employee_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$getTotalSchedulesTodayHash() =>
-    r'57891e0c6ecfce53eaeab9b7e1ea4b5c5468902f';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-/// See also [getTotalSchedulesToday].
 @ProviderFor(getTotalSchedulesToday)
-const getTotalSchedulesTodayProvider = GetTotalSchedulesTodayFamily();
+final getTotalSchedulesTodayProvider = GetTotalSchedulesTodayFamily._();
 
-/// See also [getTotalSchedulesToday].
-class GetTotalSchedulesTodayFamily extends Family<AsyncValue<int>> {
-  /// See also [getTotalSchedulesToday].
-  const GetTotalSchedulesTodayFamily();
-
-  /// See also [getTotalSchedulesToday].
-  GetTotalSchedulesTodayProvider call(
-    int userId,
-  ) {
-    return GetTotalSchedulesTodayProvider(
-      userId,
-    );
-  }
-
-  @override
-  GetTotalSchedulesTodayProvider getProviderOverride(
-    covariant GetTotalSchedulesTodayProvider provider,
-  ) {
-    return call(
-      provider.userId,
-    );
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'getTotalSchedulesTodayProvider';
-}
-
-/// See also [getTotalSchedulesToday].
-class GetTotalSchedulesTodayProvider extends AutoDisposeFutureProvider<int> {
-  /// See also [getTotalSchedulesToday].
-  GetTotalSchedulesTodayProvider(
-    int userId,
-  ) : this._internal(
-          (ref) => getTotalSchedulesToday(
-            ref as GetTotalSchedulesTodayRef,
-            userId,
-          ),
-          from: getTotalSchedulesTodayProvider,
+final class GetTotalSchedulesTodayProvider
+    extends $FunctionalProvider<AsyncValue<int>, int, FutureOr<int>>
+    with $FutureModifier<int>, $FutureProvider<int> {
+  GetTotalSchedulesTodayProvider._(
+      {required GetTotalSchedulesTodayFamily super.from,
+      required int super.argument})
+      : super(
+          retry: null,
           name: r'getTotalSchedulesTodayProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$getTotalSchedulesTodayHash,
-          dependencies: GetTotalSchedulesTodayFamily._dependencies,
-          allTransitiveDependencies:
-              GetTotalSchedulesTodayFamily._allTransitiveDependencies,
-          userId: userId,
+          isAutoDispose: true,
+          dependencies: null,
+          $allTransitiveDependencies: null,
         );
 
-  GetTotalSchedulesTodayProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.userId,
-  }) : super.internal();
-
-  final int userId;
+  @override
+  String debugGetCreateSourceHash() => _$getTotalSchedulesTodayHash();
 
   @override
-  Override overrideWith(
-    FutureOr<int> Function(GetTotalSchedulesTodayRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: GetTotalSchedulesTodayProvider._internal(
-        (ref) => create(ref as GetTotalSchedulesTodayRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        userId: userId,
-      ),
-    );
+  String toString() {
+    return r'getTotalSchedulesTodayProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  AutoDisposeFutureProviderElement<int> createElement() {
-    return _GetTotalSchedulesTodayProviderElement(this);
+  $FutureProviderElement<int> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<int> create(Ref ref) {
+    final argument = this.argument as int;
+    return getTotalSchedulesToday(
+      ref,
+      argument,
+    );
   }
 
   @override
   bool operator ==(Object other) {
-    return other is GetTotalSchedulesTodayProvider && other.userId == userId;
+    return other is GetTotalSchedulesTodayProvider &&
+        other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, userId.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-mixin GetTotalSchedulesTodayRef on AutoDisposeFutureProviderRef<int> {
-  /// The parameter `userId` of this provider.
-  int get userId;
-}
+String _$getTotalSchedulesTodayHash() =>
+    r'7e30f2ae2cb4d8c8238f5ff6edb48c3884c1c93e';
 
-class _GetTotalSchedulesTodayProviderElement
-    extends AutoDisposeFutureProviderElement<int>
-    with GetTotalSchedulesTodayRef {
-  _GetTotalSchedulesTodayProviderElement(super.provider);
+final class GetTotalSchedulesTodayFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<int>, int> {
+  GetTotalSchedulesTodayFamily._()
+      : super(
+          retry: null,
+          name: r'getTotalSchedulesTodayProvider',
+          dependencies: null,
+          $allTransitiveDependencies: null,
+          isAutoDispose: true,
+        );
+
+  GetTotalSchedulesTodayProvider call(
+    int userId,
+  ) =>
+      GetTotalSchedulesTodayProvider._(argument: userId, from: this);
 
   @override
-  int get userId => (origin as GetTotalSchedulesTodayProvider).userId;
+  String toString() => r'getTotalSchedulesTodayProvider';
 }
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
