@@ -13,6 +13,15 @@ abstract interface class BarbershopRepository {
         List<int> openingHours,
       }) data);
 
+  Future<Either<RepositoryException, Nil>> updateBarbershop(
+      ({
+        int id,
+        String name,
+        String email,
+        List<String> openingDays,
+        List<int> openingHours,
+      }) data);
+
   Future<Either<RepositoryException, BarbershopModel>> getMyBarbershop(
       UserModel model);
 }

@@ -34,4 +34,15 @@ abstract interface class UserRepository {
         List<String> workDays,
         List<int> workHours,
       }) userModel);
+
+  Future<Either<RepositoryException, Nil>> updateEmployee(
+      ({
+        int id,
+        String name,
+        String email,
+        List<String> workDays,
+        List<int> workHours,
+      }) userModel);
+
+  Future<Either<RepositoryException, Nil>> deleteEmployee(int id);
 }

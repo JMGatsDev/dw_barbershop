@@ -171,4 +171,45 @@ class UserRepositoryImpl implements UserRepository {
       );
     }
   }
+
+  @override
+  Future<Either<RepositoryException, Nil>> updateEmployee(
+      ({
+        int id,
+        String email,
+        String name,
+        List<String> workDays,
+        List<int> workHours
+      }) userModel) async {
+    try {
+      // O PUT da API local junta estes campos com o registro existente
+      // (senha, perfil e barbearia continuam os mesmos).
+      await restClient.auth.put('/users/${userModel.id}', data: {
+        'name': userModel.name,
+        'email': userModel.email,
+        'work_days': userModel.workDays,
+        'work_hours': userModel.workHours
+      });
+      return Success(value: nil);
+    } on DioException catch (e, s) {
+      log('Erro ao atualizar colaborador', error: e, stackTrace: s);
+      return Failure(
+        exception:
+            RepositoryException(messages: 'Erro ao atualizar colaborador'),
+      );
+    }
+  }
+
+  @override
+  Future<Either<RepositoryException, Nil>> deleteEmployee(int id) async {
+    try {
+      await restClient.auth.delete('/users/$id');
+      return Success(value: nil);
+    } on DioException catch (e, s) {
+      log('Erro ao excluir colaborador', error: e, stackTrace: s);
+      return Failure(
+        exception: RepositoryException(messages: 'Erro ao excluir colaborador'),
+      );
+    }
+  }
 }
