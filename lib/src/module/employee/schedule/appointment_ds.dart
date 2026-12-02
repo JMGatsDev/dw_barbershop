@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:dw_barbershop/src/core/ui/constants.dart';
 import 'package:syncfusion_flutter_calendar/calendar.dart';
 
@@ -31,7 +29,7 @@ class AppointmentDs extends CalendarDataSource {
   // [
   //       Appointment(
   //         color: ColorsConstants.brow,
-  //         subject: 'João ',
+  //         subject: 'JoÃ£o ',
   //         startTime: DateTime.now(),
   //         endTime: DateTime.now().add(
   //           const Duration(hours: 1),

@@ -72,6 +72,14 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
             curve: Curves.easeIn,
             opacity: _animationOpacityLogo,
             onEnd: () {
+              // A animação termina depois de 3 s. Se o usuário está logado (ou o
+              // token ainda está sendo validado), quem navega é o listener acima;
+              // ir para o login aqui jogaria um usuário logado para fora da home.
+              final goToLogin = switch (ref.read(splashVmProvider)) {
+                AsyncData(value: SplashState.login) || AsyncError() => true,
+                _ => false,
+              };
+              if (!goToLogin || !mounted) return;
               Navigator.of(context).pushAndRemoveUntil(
                 PageRouteBuilder(
                   settings: const RouteSettings(
