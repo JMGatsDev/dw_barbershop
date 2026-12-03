@@ -17,6 +17,7 @@ App Flutter para **gestão de barbearias**: o dono cadastra a barbearia e a equi
 <p align="center">
   <img src="docs/prints/1_login.jpg" width="180" alt="Login">
   <img src="docs/prints/2_criar_conta.jpg" width="180" alt="Criar conta">
+  <img src="docs/prints/9_cadastrar_colaborador.jpg" width="180" alt="Cadastrar colaborador">
   <img src="docs/prints/4_editar_colaborador.jpg" width="180" alt="Editar colaborador">
   <img src="docs/prints/7_detalhe_agendamento.jpg" width="180" alt="Detalhe do agendamento">
   <img src="docs/prints/8_home_colaborador.jpg" width="180" alt="Home do colaborador">
